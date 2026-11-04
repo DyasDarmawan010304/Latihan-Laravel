@@ -1,7 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HalamanController;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/halo', function () {
+    return 'Halo, selamat datang di aplikasi Laravel!';
 });
+
+Route::get('/beranda', [HalamanController::class, 'beranda']);
+Route::get('/tentang', [HalamanController::class, 'tentang']);
+Route::get('/sapa/{nama}', [HalamanController::class, 'sapa']);
