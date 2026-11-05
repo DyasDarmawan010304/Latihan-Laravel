@@ -10,3 +10,4 @@ Route::get('/halo', function () {
 Route::get('/beranda', [HalamanController::class, 'beranda']);
 Route::get('/tentang', [HalamanController::class, 'tentang']);
 Route::get('/sapa/{nama}', [HalamanController::class, 'sapa']);
+Route::get('/catatan', [HalamanController::class, 'daftarCatatan']);

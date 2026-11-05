@@ -10,6 +10,7 @@
         <nav>
             <a href="/beranda">Beranda</a> |
             <a href="/tentang">Tentang</a>
+            <a href="/catatan">Tentang</a>
         </nav>
         <hr>
     </header>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Catatan;
 
 class HalamanController extends Controller
 {
@@ -21,8 +22,17 @@ class HalamanController extends Controller
             'hobi' => ['Coding', 'Membaca', 'Musik'],
         ]);
     }
+    
     public function sapa($nama)
     {
         return 'Halo, ' . $nama;
     }
+
+    public function daftarCatatan()
+    {
+        $daftar = Catatan::all();
+
+        return view('catatan', ['daftar' => $daftar]);
+    }
+
 }
