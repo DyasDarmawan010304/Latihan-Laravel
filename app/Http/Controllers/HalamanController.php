@@ -8,12 +8,18 @@ class HalamanController extends Controller
 {
     public function beranda()
     {
-        return 'Ini beranda';
+        return view('beranda', [
+            'nama' => 'Dyas',
+            'hobi' => ['Coding', 'Membaca', 'Musik'],
+        ]);
     }
 
     public function tentang()
     {
-        return 'Ini halaman tentang';
+        return view('tentang', [
+            'nama' => 'Dyas',
+            'hobi' => ['Coding', 'Membaca', 'Musik'],
+        ]);
     }
     public function sapa($nama)
     {
