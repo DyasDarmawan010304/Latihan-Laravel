@@ -43,12 +43,19 @@ class HalamanController extends Controller
 
     public function simpanCatatan(Request $request)
     {
-        Catatan::create([
-            'judul' => $request->judul,
-            'isi' => $request->isi,
-        ]);
+        $data = $request->validate([
+            'judul' => 'required|max:100',
+            'isi'   => 'required',
+            ],[
+            'judul.required' => 'Judul wajib diisi.',
+            'judul.max'      => 'Judul maksimal 100 karakter.',
+            'isi.required'    => 'Isi catatan wajib diisi.',
+            ]
+        );
 
-    return redirect('/catatan');
+        Catatan::create($data);
+
+        return redirect('/catatan');
     }
 
 }
