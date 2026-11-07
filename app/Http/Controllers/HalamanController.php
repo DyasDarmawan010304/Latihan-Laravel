@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Catatan;
 
+
 class HalamanController extends Controller
 {
     public function beranda()
@@ -33,6 +34,21 @@ class HalamanController extends Controller
         $daftar = Catatan::all();
 
         return view('catatan', ['daftar' => $daftar]);
+    }
+
+    public function formCatatan()
+    {
+        return view('catatan-tambah');
+    }
+
+    public function simpanCatatan(Request $request)
+    {
+        Catatan::create([
+            'judul' => $request->judul,
+            'isi' => $request->isi,
+        ]);
+
+    return redirect('/catatan');
     }
 
 }
