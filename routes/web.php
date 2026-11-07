@@ -28,5 +28,6 @@ Route::get('/sapa/{nama}', [HalamanController::class, 'sapa']);
 Route::get('/catatan', [HalamanController::class, 'daftarCatatan']);
 Route::get('/catatan/tambah', [HalamanController::class, 'formCatatan']);
 Route::post('/catatan', [HalamanController::class, 'simpanCatatan']);
+Route::get('/catatan', [HalamanController::class, 'daftarCatatan'])->middleware('auth');
 
 require __DIR__.'/auth.php';
