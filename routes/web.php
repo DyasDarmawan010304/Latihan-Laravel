@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HalamanController;
+use App\Http\Controllers\CatatanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,11 +21,11 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/beranda', [HalamanController::class, 'beranda']);
 Route::get('/tentang', [HalamanController::class, 'tentang']);
-Route::get('/sapa/{nama}', [HalamanController::class, 'sapa']);
-Route::get('/catatan', [HalamanController::class, 'daftarCatatan']);
-Route::get('/catatan/tambah', [HalamanController::class, 'formCatatan']);
-Route::get('/catatan/{id}', [HalamanController::class, 'detailCatatan'])->middleware('auth');
-Route::post('/catatan', [HalamanController::class, 'simpanCatatan']);
-Route::get('/catatan', [HalamanController::class, 'daftarCatatan'])->middleware('auth');
+Route::middleware('auth')->group(function () {
+    Route::get('/catatan', [CatatanController::class, 'index']);
+    Route::get('/catatan/tambah', [CatatanController::class, 'create']);
+    Route::get('/catatan/{id}', [CatatanController::class, 'show']);
+    Route::post('/catatan', [CatatanController::class, 'store']);
+});
 
 require __DIR__.'/auth.php';
