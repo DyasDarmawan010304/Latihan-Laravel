@@ -59,4 +59,11 @@ class HalamanController extends Controller
             return redirect('/catatan');
     }
 
+    public function detailCatatan($id)
+    {
+        $catatan = auth()->user()->catatan()->findOrFail($id);
+
+        return view('catatan-detail', ['catatan' => $catatan]);
+    }
+
 }
