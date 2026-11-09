@@ -10,8 +10,8 @@
         <nav>
             <a href="/beranda">Beranda</a> |
             <a href="/tentang">Tentang</a> |
-            <a href="/catatan">Catatan</a> |
-            <a href="/catatan/tambah">Tambah Catatan</a>
+            <a href="{{ route('catatan.index') }}">Catatan</a> | 
+            <a href="{{ route('catatan.create') }}">Tambah Catatan</a>
         </nav>
         <hr>
     </header>

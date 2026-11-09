@@ -22,10 +22,10 @@ Route::middleware('auth')->group(function () {
 Route::get('/beranda', [HalamanController::class, 'beranda']);
 Route::get('/tentang', [HalamanController::class, 'tentang']);
 Route::middleware('auth')->group(function () {
-    Route::get('/catatan', [CatatanController::class, 'index']);
-    Route::get('/catatan/tambah', [CatatanController::class, 'create']);
-    Route::get('/catatan/{id}', [CatatanController::class, 'show']);
-    Route::post('/catatan', [CatatanController::class, 'store']);
+    Route::get('/catatan', [CatatanController::class, 'index'])->name('catatan.index');
+    Route::get('/catatan/tambah', [CatatanController::class, 'create'])->name('catatan.create');
+    Route::post('/catatan', [CatatanController::class, 'store'])->name('catatan.store');
+    Route::get('/catatan/{id}', [CatatanController::class, 'show'])->name('catatan.show');
 });
 
 require __DIR__.'/auth.php';

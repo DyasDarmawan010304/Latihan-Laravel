@@ -5,7 +5,7 @@
 @section('isi')
     <h1>Tambah Catatan</h1>
 
-    <form method="POST" action="/catatan">
+    <form method="POST" action="{{ route('catatan.store') }}">
         @csrf
 
         <p>
