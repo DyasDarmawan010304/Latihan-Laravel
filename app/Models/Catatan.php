@@ -8,5 +8,10 @@ class Catatan extends Model
 {
     protected $table = 'catatan';
 
-    protected $fillable = ['judul', 'isi'];
+    protected $fillable = ['judul', 'isi', 'user_id'];
+
+    public function user()
+        {
+            return $this->belongsTo(User::class);
+        }
 }

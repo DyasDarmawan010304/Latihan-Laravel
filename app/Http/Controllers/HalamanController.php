@@ -31,7 +31,7 @@ class HalamanController extends Controller
 
     public function daftarCatatan()
     {
-        $daftar = Catatan::all();
+        $daftar = auth()->user()->catatan;
 
         return view('catatan', ['daftar' => $daftar]);
     }
@@ -50,12 +50,13 @@ class HalamanController extends Controller
             'judul.required' => 'Judul wajib diisi.',
             'judul.max'      => 'Judul maksimal 100 karakter.',
             'isi.required'    => 'Isi catatan wajib diisi.',
-            ]
-        );
+            ]);
 
-        Catatan::create($data);
+            $data['user_id'] = auth()->id();
 
-        return redirect('/catatan');
+            Catatan::create($data);
+
+            return redirect('/catatan');
     }
 
 }
