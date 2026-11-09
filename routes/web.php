@@ -18,10 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/halo', function () {
-    return 'Halo, selamat datang di aplikasi Laravel!';
-});
-
 Route::get('/beranda', [HalamanController::class, 'beranda']);
 Route::get('/tentang', [HalamanController::class, 'tentang']);
 Route::get('/sapa/{nama}', [HalamanController::class, 'sapa']);

@@ -11,7 +11,7 @@ class HalamanController extends Controller
     public function beranda()
     {
         return view('beranda', [
-            'nama' => 'Dyas',
+            'nama' => '${nama}',
             'hobi' => ['Coding', 'Membaca', 'Musik'],
         ]);
     }
@@ -19,16 +19,11 @@ class HalamanController extends Controller
     public function tentang()
     {
         return view('tentang', [
-            'nama' => 'Dyas',
+            'nama' => '${nama}',
             'hobi' => ['Coding', 'Membaca', 'Musik'],
         ]);
     }
     
-    public function sapa($nama)
-    {
-        return 'Halo, ' . $nama;
-    }
-
     public function daftarCatatan()
     {
         $daftar = auth()->user()->catatan;
