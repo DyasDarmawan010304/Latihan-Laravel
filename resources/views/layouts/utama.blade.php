@@ -11,8 +11,13 @@
             <a href="/beranda">Beranda</a> |
             <a href="/tentang">Tentang</a> |
             <a href="{{ route('catatan.index') }}">Catatan</a> | 
-            <a href="{{ route('catatan.create') }}">Tambah Catatan</a>
+            <a href="{{ route('catatan.create') }}">Tambah Catatan</a> |
         </nav>
+
+        @auth
+            <span>{{ auth()->user()->name }} ({{ auth()->user()->peran }})</span>
+        @endauth
+
         <hr>
     </header>
 

@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/beranda', [HalamanController::class, 'beranda']);
 Route::get('/tentang', [HalamanController::class, 'tentang']);
+
 Route::middleware('auth')->group(function () {
     Route::get('/catatan', [CatatanController::class, 'index'])->name('catatan.index');
     Route::get('/catatan/tambah', [CatatanController::class, 'create'])->name('catatan.create');
