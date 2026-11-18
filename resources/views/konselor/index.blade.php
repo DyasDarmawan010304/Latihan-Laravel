@@ -9,7 +9,7 @@
         <p>
             <strong>{{ $item->judul }}</strong>
             oleh {{ $item->user->name ?? 'tanpa pemilik' }}
-            @if ($item->tanggapan) (sudah ditanggapi) @endif
+            @if ($item->tanggapan) [{{ $item->status }}] @endif
             <a href="{{ route('konselor.show', $item) }}">Buka</a>
         </p>
     @empty

@@ -25,9 +25,26 @@ class KonselorController extends Controller
             'tanggapan' => 'required|max:2000',
         ]);
 
-        $catatan->update($data);
+        $catatan->tanggapan = $data['tanggapan'];
+        $catatan->status = 'menunggu';
+        $catatan->disetujui_pada = null;
+        $catatan->save();
 
         return redirect()->route('konselor.show', $catatan)
-            ->with('sukses', 'Tanggapan disimpan.');
+            ->with('sukses', 'Tanggapan disimpan. Belum tampil ke siswa sampai kamu menyetujuinya.');
+    }
+
+    public function setujui(Catatan $catatan)
+    {
+        if (blank($catatan->tanggapan)) {
+            return back()->with('galat', 'Tulis tanggapan dulu sebelum menyetujui.');
+        }
+
+        $catatan->status = 'disetujui';
+        $catatan->disetujui_pada = now();
+        $catatan->save();
+
+        return redirect()->route('konselor.show', $catatan)
+            ->with('sukses', 'Tanggapan disetujui dan sekarang bisa dilihat siswa.');
     }
 }

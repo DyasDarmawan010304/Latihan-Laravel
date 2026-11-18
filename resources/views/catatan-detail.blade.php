@@ -5,5 +5,15 @@
 @section('isi')
     <h1>{{ $catatan->judul }}</h1>
     <p>{{ $catatan->isi }}</p>
-    <p><a href="{{ route('catatan.show', $item->id) }}">Lihat</a>
+
+    <hr>
+
+    @if ($catatan->status === 'disetujui')
+        <h3>Tanggapan Konselor</h3>
+        <p>{{ $catatan->tanggapan }}</p>
+    @else
+        <p><em>Tanggapan sedang ditinjau konselor.</em></p>
+    @endif
+
+    <p><a href="{{ route('catatan.index') }}">Kembali</a></p>
 @endsection

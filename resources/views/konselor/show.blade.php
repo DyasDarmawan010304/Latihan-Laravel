@@ -13,6 +13,16 @@
         <p style="color: green;">{{ session('sukses') }}</p>
     @endif
 
+    @if (session('galat'))
+        <p style="color: red;">{{ session('galat') }}</p>
+    @endif
+
+    <p>Status: <strong>{{ $catatan->status }}</strong>
+        @if ($catatan->disetujui_pada)
+            (disetujui {{ $catatan->disetujui_pada->format('d M Y H:i') }})
+        @endif
+    </p>
+
     <form method="POST" action="{{ route('konselor.update', $catatan) }}">
         @csrf
         @method('PUT')
@@ -27,6 +37,13 @@
 
         <button type="submit">Simpan Tanggapan</button>
     </form>
+
+    @if ($catatan->status !== 'disetujui')
+        <form method="POST" action="{{ route('konselor.setujui', $catatan) }}">
+            @csrf
+            <button type="submit">Setujui dan Tampilkan ke Siswa</button>
+        </form>
+    @endif
 
     <p><a href="{{ route('konselor.index') }}">Kembali</a></p>
 @endsection

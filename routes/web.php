@@ -37,6 +37,7 @@ Route::middleware(['auth', 'peran:konselor'])
         Route::get('/', [KonselorController::class, 'index'])->name('index');
         Route::get('/catatan/{catatan}', [KonselorController::class, 'show'])->name('show');
         Route::put('/catatan/{catatan}', [KonselorController::class, 'update'])->name('update');
+        Route::post('/catatan/{catatan}/setujui', [KonselorController::class, 'setujui'])->name('setujui');
     });
 
 require __DIR__.'/auth.php';
