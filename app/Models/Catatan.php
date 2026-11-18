@@ -8,7 +8,7 @@ class Catatan extends Model
 {
     protected $table = 'catatan';
 
-    protected $fillable = ['judul', 'isi', 'user_id'];
+    protected $fillable = ['judul', 'isi', 'user_id', 'tanggapan'];
 
     public function user()
         {

@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HalamanController;
 use App\Http\Controllers\CatatanController;
+use App\Http\Controllers\KonselorController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,10 +30,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/catatan/{id}', [CatatanController::class, 'show'])->name('catatan.show');
 });
 
-Route::middleware(['auth', 'peran:konselor'])->group(function () {
-    Route::get('/konselor', function () {
-        return 'Halaman khusus konselor';
-    })->name('konselor.index');
-});
+Route::middleware(['auth', 'peran:konselor'])
+    ->prefix('konselor')
+    ->name('konselor.')
+    ->group(function () {
+        Route::get('/', [KonselorController::class, 'index'])->name('index');
+        Route::get('/catatan/{catatan}', [KonselorController::class, 'show'])->name('show');
+        Route::put('/catatan/{catatan}', [KonselorController::class, 'update'])->name('update');
+    });
 
 require __DIR__.'/auth.php';
