@@ -18,6 +18,10 @@
             <span>{{ auth()->user()->name }} ({{ auth()->user()->peran }})</span>
         @endauth
 
+        @if (auth()->check() && auth()->user()->peran === 'konselor')
+            <a href="{{ route('konselor.index') }}">Halaman Konselor</a>
+        @endif
+
         <hr>
     </header>
 

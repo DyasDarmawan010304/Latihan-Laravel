@@ -29,4 +29,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/catatan/{id}', [CatatanController::class, 'show'])->name('catatan.show');
 });
 
+Route::middleware(['auth', 'peran:konselor'])->group(function () {
+    Route::get('/konselor', function () {
+        return 'Halaman khusus konselor';
+    })->name('konselor.index');
+});
+
 require __DIR__.'/auth.php';
